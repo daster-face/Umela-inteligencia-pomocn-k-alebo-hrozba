@@ -1,0 +1,354 @@
+:root {
+  --bg: #080b12;
+  --nav-bg: rgba(8, 11, 18, 0.82);
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --border: #222a3b;
+  --text: #dfe3ec;
+  --muted: #8a93a6;
+  --glow: #5fd4e6;
+  --glow-soft: rgba(95, 212, 230, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  transition: background 0.5s ease;
+}
+
+html.threat {
+  --bg: #120808;
+  --nav-bg: rgba(18, 8, 8, 0.85);
+  --border: #3b2222;
+  --glow: #ff6a3d;
+  --glow-soft: rgba(255, 106, 61, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: transparent;
+  color: var(--text);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: var(--glow);
+  box-shadow: 0 0 12px var(--glow);
+  z-index: 1000;
+  transition: width 0.12s ease-out, background-color 0.5s;
+}
+
+#svetlo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-soft), transparent 68%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+h1, h2, h3, button, nav a, .tab, .badge, .year, footer {
+  font-family: 'Bricolage Grotesque', Arial, sans-serif;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 54px);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: var(--glow);
+  transition: color 0.5s;
+}
+
+h2 {
+  font-size: clamp(26px, 4vw, 34px);
+  margin: 0 0 18px;
+}
+
+h3 {
+  font-size: 20px;
+  margin: 0 0 8px;
+  color: var(--glow);
+  transition: color 0.5s;
+}
+
+p {
+  max-width: 65ch;
+  margin: 0 0 16px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+header {
+  background: radial-gradient(circle at 85% 15%, var(--glow-soft), transparent 65%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px 28px;
+  margin-bottom: 16px;
+  transition: border-color 0.5s;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--glow);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 19px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.authors {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 9px 22px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s, border-color 0.3s, transform 0.15s;
+}
+
+button:hover {
+  border-color: var(--glow);
+  background: var(--surface-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button.active {
+  background: var(--glow);
+  color: #080b12;
+  border-color: var(--glow);
+  font-weight: 700;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 20px;
+  background: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 4px;
+  transition: background 0.5s, border-color 0.5s;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 16px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--text);
+  border-bottom-color: var(--glow);
+}
+
+section {
+  border-top: 1px solid var(--border);
+  margin-top: 56px;
+  padding-top: 36px;
+  scroll-margin-top: 70px;
+}
+
+section:first-of-type {
+  border-top: none;
+  margin-top: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.pro h2, .pro h3 { color: #5fd4e6; }
+.con h2, .con h3 { color: #ff6a3d; }
+
+.pro.highlighted {
+  border-color: rgba(95, 212, 230, 0.55);
+  box-shadow: 0 0 28px rgba(95, 212, 230, 0.08);
+}
+
+.con.highlighted {
+  border-color: rgba(255, 106, 61, 0.55);
+  box-shadow: 0 0 28px rgba(255, 106, 61, 0.08);
+}
+
+.pro h3:not(:first-of-type),
+.con h3:not(:first-of-type) {
+  margin-top: 20px;
+}
+
+.timeline {
+  border-left: 2px solid var(--border);
+  margin: 28px 0 0 10px;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 10px var(--glow);
+  transition: background 0.5s, box-shadow 0.5s;
+}
+
+.year {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--glow);
+  margin-bottom: 4px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+footer {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+footer a {
+  color: var(--glow);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 700px) {
+  .duo {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  header {
+    padding: 28px 20px;
+  }
+}
+
+@media (hover: none) {
+  #svetlo {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

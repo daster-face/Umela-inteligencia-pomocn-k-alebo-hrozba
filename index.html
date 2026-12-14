@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umelá inteligencia – pomocník alebo hrozba?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <div id="svetlo" aria-hidden="true"></div>
+
+  <header id="top">
+    <p class="badge">SOC • 2026/2027</p>
+    <h1>Umelá inteligencia – <span id="slovo">pomocník</span></h1>
+    <p id="mode-subtitle" class="subtitle">
+      Šetrí čas, vysvetľuje učivo a pomáha v medicíne aj v práci – ak ju používame zodpovedne.
+    </p>
+    <p class="authors">Illia Chubuk a Veronika Ozaniaková</p>
+    <div class="mode-switch" role="group" aria-label="Prepínanie pohľadu na umelú inteligenciu">
+      <button id="btn-help" type="button" class="active">Pomocník</button>
+      <button id="btn-threat" type="button">Hrozba</button>
+    </div>
+  </header>
+  
+  <nav aria-label="Hlavná navigácia">
+    <a href="#uvod">Úvod</a>
+    <a href="#problematika">Problematika</a>
+    <a href="#vyvoj">Vývoj</a>
+    <a href="#vyuzitie">Využitie</a>
+    <a href="#vyhody">Výhody a riziká</a>
+    <a href="#ciele">Ciele</a>
+  </nav>
+
+  <main>
+    <section id="uvod">
+      <h2>Úvod</h2>
+      <p>Technológie sa neustále vyvíjajú a stávajú sa súčasťou nášho každodenného života. Jednou z najvýznamnejších je umelá inteligencia. Stretávame sa s ňou v mobiloch, v počítačoch, na internete aj v aplikáciách.</p>
+      <p>Naším cieľom nie je umelú inteligenciu iba chváliť ani odsudzovať, ale objektívne zhodnotiť jej pozitívne aj negatívne stránky.</p>
+    </section>
+
+    <section id="problematika">
+      <h2>Problematika</h2>
+      <div class="duo">
+        <article class="card">
+          <h3>Spoľahlivosť informácií</h3>
+          <p>Odpoveď môže pôsobiť dôveryhodne a pritom obsahovať nesprávne alebo zavádzajúce údaje (tzv. halucinácie AI).</p>
+        </article>
+        <article class="card">
+          <h3>Súkromie a osobné údaje</h3>
+          <p>Používatelia môžu do nástrojov AI zadať citlivé informácie, heslá alebo súkromné dokumenty, ktoré nie sú vhodné na zdieľanie.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="vyvoj">
+      <h2>Vývoj umelej inteligencie</h2>
+      <p>Pojem umelá inteligencia (AI) vznikol v roku 1956, hoci myšlienka mysliacich strojov je staršia; prvé programy však brzdil nízky výkon počítačov. Dnes zažíva prudký rozmach generatívna AI, ktorá dokáže komunikovať prirodzeným jazykom a tvoriť multimediálny obsah.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="year">1956</span>
+          <h3>Konferencia v Dartmouthe</h3>
+          <p>Na vedeckom stretnutí v americkom meste Dartmouth sa prvýkrát oficiálne začína používať názov „umelá inteligencia“.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="year">1997 – 2012</span>
+          <h3>Strojové učenie a neurónové siete</h3>
+          <p>Počítače porážajú majstrov sveta v šachu a vďaka nárastu výpočtového výkonu nastáva prelom v rozpoznávaní obrazu a reči.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="year">Dnes</span>
+          <h3>Generatívna AI v bežnom živote</h3>
+          <p>Rýchlo sa rozvíjajú nástroje ako ChatGPT, Gemini a Copilot, ktoré vytvárajú texty, obrázky, zvuk aj video.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vyuzitie">
+      <h2>Kde ju používame?</h2>
+
+      <div class="tabs" role="tablist" aria-label="Oblasti využitia AI">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="skola">Škola</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="praca">Zamestnanie</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="medicina">Medicína</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="telefon">Telefón</button>
+      </div>
+
+      <div class="panel card active" id="skola" role="tabpanel">
+        <h3>Pomocník pri učení</h3>
+        <p>Vysvetľuje učivo, pomáha s cudzími jazykmi a prípravou na skúšky. Učiteľom uľahčuje tvorbu pracovných listov. Žiaci by jej výstupy mali kontrolovať a nepoužívať ju ako náhradu vlastného premýšľania.</p>
+      </div>
+
+      <div class="panel card" id="praca" role="tabpanel">
+        <h3>Automatizácia v zamestnaní</h3>
+        <p>Spracúva dokumenty, analyzuje údaje, komunikuje so zákazníkmi a automatizuje opakujúce sa administratívne úlohy.</p>
+      </div>
+
+      <div class="panel card" id="medicina" role="tabpanel">
+        <h3>Podpora v medicíne</h3>
+        <p>Pomáha odborníkom rýchlejšie analyzovať röntgenové snímky a zdravotné údaje. Konečné rozhodnutie a zodpovednosť však vždy nesie zdravotnícky pracovník.</p>
+      </div>
+
+      <div class="panel card" id="telefon" role="tabpanel">
+        <h3>Každodenné funkcie v mobile</h3>
+        <p>Rozpozná tvár pri odomykaní mobilu, navrhuje slová pri písaní, upravuje fotografie a odporúča videá, hudbu a príspevky.</p>
+      </div>
+    </section>
+
+    <section id="vyhody">
+      <h2>Výhody a riziká umelej inteligencie</h2>
+      <p>Umelá inteligencia dokáže výrazne uľahčiť prácu aj štúdium, no zároveň prináša nové hrozby – najmä šírenie presvedčivo znejúcich nepravdivých informácií a tvorbu realistických deepfakov.</p>
+
+      <div class="duo">
+        <div class="pro card">
+          <h2>Výhody</h2>
+          <h3>Úspora času</h3>
+          <p>Rýchlo spracuje veľké množstvo informácií a pripraví prehľad alebo návrh riešenia.</p>
+          <h3>Pomoc pri učení</h3>
+          <p>Vysvetlí náročnú tému jednoduchšie, pomôže s prekladom a precvičovaním.</p>
+        </div>
+
+        <div class="con card">
+          <h2>Riziká</h2>
+          <h3>Nepravdivé informácie</h3>
+          <p>Odpoveď môže znieť presvedčivo a pritom byť vymyslená. Dôležité údaje treba vždy overiť.</p>
+          <h3>Deepfaky a zneužitie</h3>
+          <p>Falošné obrázky, videá a hlasové nahrávky, ktoré vyzerajú ako skutočné.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ciele">
+      <h2>Ciele práce</h2>
+      <div class="card">
+        <h3>Cieľom práce „Umelá inteligencia – pomocník alebo hrozba“ je:</h3>
+        <p>Zrozumiteľne priblížiť fungovanie umelej inteligencie (AI) a jej praktické využitie v každodennom živote (napr. v školstve, medicíne, doprave či na sociálnych sieťach). Práca zároveň porovnáva hlavné výhody AI (úspora času, pomoc pri učení a práci) s jej rizikami (nepravdivé informácie, deepfaky, zneužitie údajov, zmeny na trhu práce či strata vlastnej kreativity a kritického myslenia). Výsledkom by malo byť lepšie pochopenie významu AI a schopnosť zodpovedne ju využívať.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Illia Chubuk &amp; Veronika Ozaniaková • 2026</p>
+    <a href="#top">Späť hore ↑</a>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
