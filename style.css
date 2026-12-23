@@ -352,3 +352,49 @@ footer a:hover {
     transition: none;
   }
 }
+:root {
+  --plus: #5fd4e6;
+  --minus: #ff6a3d;
+}
+
+.plus,
+.minus {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.plus  { text-decoration-color: var(--plus); }
+.minus { text-decoration-color: var(--minus); }
+
+.neg-card {
+  border-left: 3px solid var(--minus);
+}
+.neg-card h3 {
+  color: var(--minus);
+}
+
+html.threat .panel .pos { display: none; }
+html.threat .panel .neg { display: block; }
+
+.panel .pos h3 { color: var(--plus); }
+.panel .neg h3 { color: var(--minus); }
+
+.panel .neg { display: none; }
+html.threat .panel .pos { display: none; }
+html.threat .panel .neg { display: block; }
+
+.panel.card {
+  border-left: 3px solid var(--plus);
+  transition: border-color 0.5s;
+}
+html.threat .panel.card {
+  border-left-color: var(--minus);
+}
+
+.pro h2, .con h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.pro h2 { text-decoration-color: var(--plus); }
+.con h2 { text-decoration-color: var(--minus); }
